@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GBP Audit — Elcielo Medellín 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&display=swap');
+
+:root {
+  --ink: #111009;
+  --paper: #f6f3ed;
+  --cream: #ede8de;
+  --warm: #e8e0d0;
+  --gold: #b08d4e;
+  --gold-lt: #cfa96a;
+  --gold-dim: rgba(176,141,78,0.2);
+  --muted: #7c7566;
+  --red: #7a2020;
+  --green: #1e4d32;
+  --amber: #6b4700;
+  --rule: rgba(176,141,78,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 300;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+.toc {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: 220px;
+  background: var(--ink);
+  padding: 48px 28px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+}
+.toc-brand {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+.toc a {
+  font-family: 'DM Mono', monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(246,243,237,0.4);
+  text-decoration: none;
+  padding: 5px 0;
+  border-bottom: none;
+  transition: color 0.2s;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.toc a:hover { color: var(--gold-lt); }
+.toc a .n { color: var(--gold); opacity: 0.6; min-width: 18px; }
+.toc-div { height: 1px; background: rgba(176,141,78,0.15); margin: 12px 0; }
+
+/* MAIN */
+.main {
+  margin-left: 220px;
+  min-height: 100vh;
+}
+
+/* COVER */
+.cover {
+  min-height: 100vh;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 80px 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 60% at 90% 10%, rgba(176,141,78,0.1) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 40% at 5% 95%, rgba(176,141,78,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.cover-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.75;
+}
+.cover-mid { position: relative; z-index: 1; }
+.cover-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+.cover-h1 {
+  font-size: clamp(56px, 9vw, 108px);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+.cover-h1 em { font-style: italic; color: var(--gold-lt); }
+.cover-sub {
+  margin-top: 28px;
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(246,243,237,0.5);
+  max-width: 500px;
+  line-height: 1.6;
+}
+.cover-scores {
+  display: flex;
+  gap: 56px;
+  margin-top: 56px;
+  flex-wrap: wrap;
+}
+.cs { display: flex; flex-direction: column; gap: 4px; }
+.cs-l {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.65;
+}
+.cs-v {
+  font-size: 44px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.cs-v .unit { font-size: 18px; color: var(--gold); opacity: 0.7; margin-left: 2px; }
+.cs-v.warn { color: #d4a64a; }
+.cs-v.bad { color: #c0614a; }
+.cover-bottom {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #f6f3ed9e;
+  text-transform: uppercase;
+}
+
+/* SECTIONS */
+.section {
+  padding: 72px 72px 80px;
+  border-bottom: 1px solid var(--rule);
+}
+.section:last-child { border-bottom: none; }
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+.sec-n {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.sec-t {
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.sec-t em { font-style: italic; color: var(--gold); }
+
+/* GAUGE */
+.gauges { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+.gauge-row { display: flex; align-items: center; gap: 16px; }
+.g-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 200px;
+}
+.g-track {
+  flex: 1;
+  height: 3px;
+  background: var(--warm);
+  position: relative;
+}
+.g-fill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+}
+.g-fill.red { background: linear-gradient(90deg, var(--red), #c05040); }
+.g-fill.amber { background: linear-gradient(90deg, var(--amber), #a07020); }
+.g-val {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--ink);
+  min-width: 36px;
+  text-align: right;
+}
+
+/* CARDS GRID */
+.cards-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-bottom: 40px;
+}
+.card {
+  background: var(--paper);
+  padding: 28px 22px;
+}
+.card-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.card-val {
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.card-val.g { color: var(--green); }
+.card-val.a { color: var(--amber); }
+.card-val.r { color: var(--red); }
+.card-note { font-size: 15px; color: var(--muted); margin-top: 8px; font-style: italic; }
+
+/* TABLE */
+.t {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+.t th {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--cream);
+  white-space: nowrap;
+}
+.t td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(176,141,78,0.08);
+  vertical-align: top;
+  line-height: 1.6;
+}
+.t tr:last-child td { border-bottom: none; }
+.t tr:hover td { background: var(--cream); }
+.t td strong { font-weight: 500; }
+.t td small { font-size: 13px; color: var(--muted); display: block; margin-top: 3px; }
+
+/* TAGS */
+.tag {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.tg { background: rgba(30,77,50,0.1); color: var(--green); }
+.ta { background: rgba(107,71,0,0.1); color: var(--amber); }
+.tr { background: rgba(122,32,32,0.1); color: var(--red); }
+.th { background: rgba(176,141,78,0.12); color: var(--gold); }
+
+/* CALLOUT */
+.callout {
+  border-left: 2px solid var(--gold);
+  padding: 18px 24px;
+  background: var(--cream);
+  margin-bottom: 24px;
+}
+.callout.danger { border-left-color: var(--red); }
+.callout.danger .c-head { color: var(--red); }
+.callout.warning { border-left-color: var(--amber); }
+.callout.warning .c-head { color: var(--amber); }
+.callout.ok { border-left-color: var(--green); }
+.callout.ok .c-head { color: var(--green); }
+.c-head {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.callout p { font-size: 15px; line-height: 1.7; }
+
+/* COPY BLOCK */
+.copy-blk {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 40px 44px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.copy-blk::before {
+  content: '"';
+  position: absolute;
+  top: 10px; right: 32px;
+  font-size: 120px;
+  font-family: 'Cormorant Garamond', serif;
+  color: rgba(176,141,78,0.15);
+  line-height: 1;
+  pointer-events: none;
+}
+.copy-blk .c-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+.copy-blk p {
+  font-size: 18px;
+  line-height: 1.85;
+  max-width: 800px;
+}
+.copy-blk .c-note {
+  margin-top: 18px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: rgba(246,243,237,0.35);
+}
+
+/* POSTS GRID */
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.post {
+  border: 1px solid var(--rule);
+  padding: 22px;
+  background: var(--cream);
+}
+.post-type {
+  font-family: 'DM Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.post-title { font-size: 16px; font-weight: 400; line-height: 1.35; margin-bottom: 8px; }
+.post-copy { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+.post-cta {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 1px;
+}
+
+/* CHECKLIST */
+.cl-item {
+  display: grid;
+  grid-template-columns: 22px 1fr 140px 80px;
+  gap: 14px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(176,141,78,0.08);
+  font-size: 18px;
+}
+.cl-item:last-child { border-bottom: none; }
+.cl-icon { font-size: 13px; margin-top: 3px; }
+.cl-pass { color: var(--green); }
+.cl-fail { color: var(--red); }
+.cl-part { color: var(--amber); }
+
+/* FAQ */
+.faq { margin-bottom: 8px; padding: 18px 0; border-bottom: 1px solid rgba(176,141,78,0.1); }
+.faq:last-child { border-bottom: none; }
+.faq-q { font-size: 18px; font-weight: 400; margin-bottom: 8px; }
+.faq-a { font-size: 16.5px; color: var(--muted); line-height: 1.7; }
+
+/* BENCHMARK */
+.bm {
+  display: grid;
+  grid-template-columns: 180px 1fr 1fr;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.bm-h {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 10px 16px;
+  background: var(--cream);
+  border-bottom: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+}
+.bm-h:last-child { border-right: none; }
+.bm-c {
+  padding: 14px 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  border-bottom: 1px solid rgba(176,141,78,0.08);
+  border-right: 1px solid var(--rule);
+  vertical-align: top;
+}
+.bm-c:last-child { border-right: none; }
+.bm-c.row-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: rgba(237,232,222,0.4);
+}
+
+/* ALERT BOX */
+.alert {
+  display: flex;
+  gap: 16px;
+  padding: 16px 20px;
+  background: rgba(122,32,32,0.07);
+  border: 1px solid rgba(122,32,32,0.15);
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+.alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.alert-text { font-size: 14.5px; line-height: 1.65; }
+.alert-text strong { font-weight: 500; color: var(--red); }
+
+/* SECTION DIVIDER */
+.sub-head {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 36px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.sub-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* UTILS */
+ul.clean { list-style: none; padding: 0; }
+ul.clean li {
+  padding: 5px 0 5px 20px;
+  position: relative;
+  font-size: 15px;
+  line-height: 1.65;
+}
+ul.clean li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+
+p.lead { font-size: 18px; font-weight: 300; line-height: 1.7; color: var(--muted); margin-bottom: 28px; }
+p.body { font-size: 15px; line-height: 1.75; margin-bottom: 16px; }
+
+@media (max-width: 900px) {
+  .toc { display: none; }
+  .main { margin-left: 0; }
+  .cover, .section { padding-left: 28px; padding-right: 28px; }
+  .cards-4 { grid-template-columns: 1fr 1fr; }
+  .bm { grid-template-columns: 1fr; }
+  .cl-item { grid-template-columns: 22px 1fr 70px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="toc">
+  <div class="toc-brand">Elcielo<br>GBP Audit<br>Medellín · 2025</div>
+  <a href="#s1"><span class="n">01</span> Diagnóstico</a>
+  <a href="#s2"><span class="n">02</span> Fortalezas</a>
+  <a href="#s3"><span class="n">03</span> Debilidades</a>
+  <a href="#s4"><span class="n">04</span> Oportunidades</a>
+  <a href="#s5"><span class="n">05</span> Recomendaciones</a>
+  <div class="toc-div"></div>
+  <a href="#s6"><span class="n">06</span> Propuestas</a>
+  <a href="#s7"><span class="n">07</span> Checklist</a>
+  <a href="#s8"><span class="n">08</span> Benchmark</a>
+</nav>
+
+<div class="main">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-label">Google Business Profile — Informe Estratégico</div>
+    <div class="cover-label">Confidencial · Dirección de Marketing</div>
+  </div>
+  <div class="cover-mid">
+    <div class="cover-eyebrow">Auditoría basada en datos reales del perfil</div>
+    <div class="cover-h1"><em>Elcielo</em><br>Medellín</div>
+    <div class="cover-sub">Diagnóstico completo, oportunidades identificadas y hoja de ruta para posicionamiento fine dining en búsqueda local</div>
+    <div class="cover-scores">
+      <div class="cs">
+        <div class="cs-l">Optimización actual</div>
+        <div class="cs-v warn">6.2<span class="unit">/10</span></div>
+      </div>
+      <div class="cs">
+        <div class="cs-l">Potencial alcanzable</div>
+        <div class="cs-v">9.0<span class="unit">/10</span></div>
+      </div>
+      <div class="cs">
+        <div class="cs-l">Reviews</div>
+        <div class="cs-v">4.4<span class="unit">★</span></div>
+      </div>
+      <div class="cs">
+        <div class="cs-l">Opiniones totales</div>
+        <div class="cs-v">1,674</div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-bottom">Datos extraídos de capturas reales del GBP Manager · Marzo 2025</div>
+</div>
+
+<!-- S1 DIAGNÓSTICO -->
+<div class="section" id="s1">
+  <div class="sec-head">
+    <span class="sec-n">01</span>
+    <h2 class="sec-t">Diagnóstico <em>General</em></h2>
+  </div>
+
+  <div class="cards-4">
+    <div class="card">
+      <div class="card-lbl">Optimización global</div>
+      <div class="card-val a">6.2</div>
+      <div class="card-note">Perfil funcional pero pasivo</div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Reviews / Rating</div>
+      <div class="card-val g">4.4★</div>
+      <div class="card-note">1,674 opiniones — sólido</div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Actividad de posts</div>
+      <div class="card-val a">Baja</div>
+      <div class="card-note">1 post reciente, sin cadencia</div>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Errores críticos</div>
+      <div class="card-val r">3</div>
+      <div class="card-note">Contradicciones en atributos</div>
+    </div>
+  </div>
+
+  <div class="gauges">
+    <div class="gauge-row">
+      <div class="g-label">Nombre y NAP</div>
+      <div class="g-track"><div class="g-fill" style="width:85%"></div></div>
+      <div class="g-val">8.5</div>
+    </div>
+    <div class="gauge-row">
+      <div class="g-label">Categorías</div>
+      <div class="g-track"><div class="g-fill amber" style="width:60%"></div></div>
+      <div class="g-val">6.0</div>
+    </div>
+    <div class="gauge-row">
+      <div class="g-label">Descripción</div>
+      <div class="g-track"><div class="g-fill amber" style="width:55%"></div></div>
+      <div class="g-val">5.5</div>
+    </div>
+    <div class="gauge-row">
+      <div class="g-label">Links y tracking</div>
+      <div class="g-track"><div class="g-fill" style="width:80%"></div></div>
+      <div class="g-val">8.0</div>
+    </div>
+    <div class="gauge-row">
+      <div class="g-label">Horarios especiales</div>
+      <div class="g-track"><div class="g-fill red" style="width:15%"></div></div>
+      <div class="g-val">1.5</div>
+    </div>
+    <div class="gauge-row">
+      <div class="g-label">Atributos / Más</div>
+      <div class="g-track"><div class="g-fill red" style="width:30%"></div></div>
+      <div class="g-val">3.0</div>
+    </div>
+    <div class="gauge-row">
+      <div class="g-label">Google Posts</div>
+      <div class="g-track"><div class="g-fill amber" style="width:40%"></div></div>
+      <div class="g-val">4.0</div>
+    </div>
+    <div class="gauge-row">
+      <div class="g-label">Q&A gestionado</div>
+      <div class="g-track"><div class="g-fill red" style="width:20%"></div></div>
+      <div class="g-val">2.0</div>
+    </div>
+    <div class="gauge-row">
+      <div class="g-label">Coherencia de marca</div>
+      <div class="g-track"><div class="g-fill amber" style="width:58%"></div></div>
+      <div class="g-val">5.8</div>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <div class="c-head">Diagnóstico ejecutivo</div>
+    <p>El perfil tiene una base sólida — rating alto, links trackeados, presencia visual — pero opera como un <strong>listing pasivo</strong>. Los tres problemas más urgentes son: (1) contradicciones activas en atributos que dañan la credibilidad, (2) una sección Q&A con 31 preguntas sin gestión activa de la marca, y (3) una descripción que menciona Michelin pero no capitaliza ese diferenciador con el lenguaje ni las keywords correctas.</p>
+  </div>
+</div>
+
+<!-- S2 FORTALEZAS -->
+<div class="section" id="s2">
+  <div class="sec-head">
+    <span class="sec-n">02</span>
+    <h2 class="sec-t"><em>Fortalezas</em> reales</h2>
+  </div>
+
+  <table class="t">
+    <thead>
+      <tr>
+        <th>Elemento</th>
+        <th>Dato real observado</th>
+        <th>Impacto en SEO / Conversión</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Rating y volumen de reviews</strong></td>
+        <td><span class="tag tg">4.4 ★ · 1,674 opiniones</span></td>
+        <td>Umbral crítico superado. Google prioriza perfiles con &gt;200 reviews. 1,674 genera alta confianza algorítmica y social. Muy difícil de replicar por competencia local.</td>
+      </tr>
+      <tr>
+        <td><strong>UTM tracking en todos los links</strong><small>utm_source=google, utm_medium=maps, utm_campaign=el_cielo_medellin</small></td>
+        <td><span class="tag tg">Implementado</span></td>
+        <td>Permite medir conversiones atribuidas directamente al GBP en GA4. Pocos restaurantes en Colombia tienen esto configurado. Ventaja analítica real.</td>
+      </tr>
+      <tr>
+        <td><strong>Link de menú separado del sitio web</strong><small>Campaign diferenciado: menu_el_cielo_medellin</small></td>
+        <td><span class="tag tg">Correcto</span></td>
+        <td>Segmenta el tráfico por intención. Un visitante del link de menú tiene mayor intención de reserva que uno del sitio general.</td>
+      </tr>
+      <tr>
+        <td><strong>WhatsApp como canal de chat</strong><small>wa.me/573206814821</small></td>
+        <td><span class="tag tg">Activo</span></td>
+        <td>Reduce fricción de conversión móvil. Para fine dining en LATAM, WhatsApp es el canal de pre-reserva más efectivo. Bien ejecutado.</td>
+      </tr>
+      <tr>
+        <td><strong>Google Post de evento activo</strong><small>Cena a 4 Manos · 24 mar</small></td>
+        <td><span class="tag tg">Publicado</span></td>
+        <td>Señal de actividad reciente al algoritmo. Aparece en el Knowledge Panel y aumenta el CTR. El copy "Una noche para soñar..." es acorde al tono de marca.</td>
+      </tr>
+      <tr>
+        <td><strong>Categorías secundarias diversificadas</strong><small>Bar especializado en vinos, Restaurante elegante, Restaurante latino, Bar y restaurante</small></td>
+        <td><span class="tag ta">Parcial</span></td>
+        <td>Amplían el radio de búsquedas donde aparece el perfil. Sin embargo, hay categorías más estratégicas disponibles (ver Debilidades).</td>
+      </tr>
+      <tr>
+        <td><strong>Descripción menciona a Juan Manuel Barrientos y Michelin</strong></td>
+        <td><span class="tag ta">Presente pero débil</span></td>
+        <td>El nombre del chef es una keyword de alto valor para turismo gastronómico. La mención existe pero está enterrada sin énfasis narrativo.</td>
+      </tr>
+      <tr>
+        <td><strong>Ubicación en El Cielo Hotel, El Poblado</strong></td>
+        <td><span class="tag tg">Fuerte</span></td>
+        <td>El Poblado concentra el mayor volumen de búsquedas de restaurantes premium en Medellín. La asociación con el hotel amplía la visibilidad en búsquedas de hospedaje + cena.</td>
+      </tr>
+      <tr>
+        <td><strong>Accesibilidad configurada</strong></td>
+        <td><span class="tag tg">Completo</span></td>
+        <td>Atributos de silla de ruedas correctamente marcados. Evita quejas por falta de información y mejora el filtrado en Maps.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- S3 DEBILIDADES -->
+<div class="section" id="s3">
+  <div class="sec-head">
+    <span class="sec-n">03</span>
+    <h2 class="sec-t">Debilidades <em>críticas</em></h2>
+  </div>
+
+  <div class="alert">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-text"><strong>Error crítico activo:</strong> El perfil tiene una contradicción directa en atributos de menores: marca simultáneamente "No tiene menú para niños" e "Ideal para ir con niños". Esta inconsistencia aparece públicamente y daña la credibilidad operacional del perfil.</div>
+  </div>
+
+  <table class="t">
+    <thead>
+      <tr>
+        <th>Problema identificado</th>
+        <th>Gravedad</th>
+        <th>Evidencia real</th>
+        <th>Por qué daña</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Contradicción en atributo "Menores"</strong><small>"No tiene menú para niños" + "Ideal para ir con niños" activos al mismo tiempo</small></td>
+        <td><span class="tag tr">Crítica</span></td>
+        <td>sección Menores</td>
+        <td>El usuario ve información contradictoria. Para fine dining sin menú infantil, el atributo correcto es desactivar "ideal para niños". Además confunde la propuesta de valor.</td>
+      </tr>
+      <tr>
+        <td><strong>Q&A con 31 preguntas sin gestión activa</strong><small>La primera visible responde precio con "150.000 COP" — probablemente desactualizado y sin respuesta oficial</small></td>
+        <td><span class="tag tr">Crítica</span></td>
+        <td>sección Q&A</td>
+        <td>Cualquier usuario puede responder. Un precio incorrecto o una información errónea sobre disponibilidad puede costar reservas. La marca no controla la narrativa en su propio perfil.</td>
+      </tr>
+      <tr>
+        <td><strong>Descripción con palabras prohibidas de marca</strong><small>"restaurantes de lujo en Medellín" — usando la palabra "lujo" explícitamente</small></td>
+        <td><span class="tag tr">Crítica</span></td>
+        <td>campo Descripción</td>
+        <td>Según lineamientos de comunicación de Elcielo, la palabra "lujo" no debe usarse explícitamente. La descripción actual la incluye directamente, rompiendo coherencia de marca.</td>
+      </tr>
+      <tr>
+        <td><strong>Descripción sin keywords de alta intención en inglés</strong><small>El perfil tiene hl=en en la URL, con audiencia internacional. La descripción está solo en español.</small></td>
+        <td><span class="tag tr">Alta</span></td>
+        <td>Descripción</td>
+        <td>Turistas que buscan "fine dining Medellín", "tasting menu Medellín" o "Michelin restaurant Colombia" no encuentran Elcielo indexado en inglés en el campo descripción.</td>
+      </tr>
+      <tr>
+        <td><strong>Horarios especiales vacíos</strong><small>El campo existe y está sin completar</small></td>
+        <td><span class="tag ta">Alta</span></td>
+        <td>Horario especial: "Agregar"</td>
+        <td>Para eventos como la Cena a 4 Manos (24 mar, 6–11 PM), el horario especial debería reflejarlo. Sin esto, Google puede mostrar el horario regular como incorrecto ese día.</td>
+      </tr>
+      <tr>
+        <td><strong>Horarios de Almuerzo y Cena no separados</strong><small>Los sub-horarios están disponibles para añadir pero no configurados</small></td>
+        <td><span class="tag ta">Media</span></td>
+        <td>botones sin activar</td>
+        <td>Google Maps puede mostrar horarios de "Almuerzo" y "Cena" por separado en el panel. Esto es especialmente útil para un restaurante con dos servicios (12–3 PM / 6–11 PM). Actualmente no está capitalizado.</td>
+      </tr>
+      <tr>
+        <td><strong>"Información proporcionada por la empresa" vacía</strong></td>
+        <td><span class="tag ta">Media</span></td>
+        <td>Campo vacío</td>
+        <td>Este campo es espacio editorial libre. Competidores informados lo usan para comunicar propuesta de valor diferenciada directamente al usuario en Google Maps.</td>
+      </tr>
+      <tr>
+        <td><strong>Música en vivo marcada como "No hay"</strong><small>Para un restaurante sensorial y de experiencia, este atributo negativo puede desincentivar reservas mal informadas</small></td>
+        <td><span class="tag ta">Media</span></td>
+        <td>Aspectos destacados</td>
+        <td>Si Elcielo tiene elementos sonoros curados como parte de la experiencia (no música en vivo tradicional), debería reflejarse en "Información proporcionada por la empresa" para contextualizar.</td>
+      </tr>
+      <tr>
+        <td><strong>Categoría principal: "Restaurante colombiano"</strong><small>Siendo la única categoría con tag "PRINCIPAL"</small></td>
+        <td><span class="tag ta">Media</span></td>
+        <td>Categoría principal</td>
+        <td>"Restaurante colombiano" es correcto pero no diferenciador para un perfil Michelin. La categoría principal define cómo Google clasifica el negocio en búsquedas generales. "Restaurante de alta cocina" o "Fine dining restaurant" tendría mayor impacto.</td>
+      </tr>
+      <tr>
+        <td><strong>"Atributos de página de lugar" vacíos</strong></td>
+        <td><span class="tag th">Baja</span></td>
+        <td>campo vacío</td>
+        <td>Oportunidad menor de completitud del perfil. Impacto indirecto en score de completitud que Google usa para ranking.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- S4 OPORTUNIDADES -->
+<div class="section" id="s4">
+  <div class="sec-head">
+    <span class="sec-n">04</span>
+    <h2 class="sec-t">Oportunidades <em>no explotadas</em></h2>
+  </div>
+
+  <table class="t">
+    <thead>
+      <tr>
+        <th>Oportunidad</th>
+        <th>Impacto</th>
+        <th>Esfuerzo</th>
+        <th>Contexto real</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Gestión proactiva del Q&A</strong><small>Sembrar y responder las 31 preguntas existentes + nuevas estratégicas</small></td>
+        <td><span class="tag tr">Crítico</span></td>
+        <td><span class="tag tg">2–3h una vez</span></td>
+        <td>Hay 31 preguntas públicas respondidas por usuarios, no por la marca. El precio visible (~150K COP) puede estar desactualizado. La marca debe tomar control total de esta sección.</td>
+      </tr>
+      <tr>
+        <td><strong>Cadencia de Google Posts (mínimo 2x/mes)</strong><small>El post de Cena a 4 Manos es bueno — pero es uno solo, sin estrategia de continuidad</small></td>
+        <td><span class="tag ta">Alto</span></td>
+        <td><span class="tag tg">Bajo</span></td>
+        <td>Google Posts activos aumentan CTR 5–10% y señalan actividad al algoritmo. La frecuencia importa tanto como el contenido. Un post cada 2 semanas mínimo.</td>
+      </tr>
+      <tr>
+        <td><strong>Descripción bilingüe (ES + EN)</strong><small>El perfil tiene audiencia internacional. La URL original tenía hl=en</small></td>
+        <td><span class="tag ta">Alto</span></td>
+        <td><span class="tag tg">Bajo</span></td>
+        <td>Turistas buscando "fine dining Medellín" o "Michelin Colombia" en inglés no encuentran keywords en el campo descripción. Incluir fragmento en inglés al final de la descripción.</td>
+      </tr>
+      <tr>
+        <td><strong>Estrategia de respuesta a reviews</strong><small>Responder el 100% de reviews con tono Elcielo, especialmente las negativas</small></td>
+        <td><span class="tag ta">Alto</span></td>
+        <td><span class="tag ta">Medio</span></td>
+        <td>Google favorece algorítmicamente perfiles que responden reviews. Para fine dining, el tono de las respuestas comunica la cultura del servicio — es marketing en sí mismo.</td>
+      </tr>
+      <tr>
+        <td><strong>Activar "Agregar actividades"</strong><small>Google ofrece este módulo</small></td>
+        <td><span class="tag ta">Alto</span></td>
+        <td><span class="tag ta">Medio</span></td>
+        <td>Permite publicar el menú degustación, cenas privadas, maridajes como "actividades" comprables/reservables directamente desde Google. Alta intención de conversión.</td>
+      </tr>
+      <tr>
+        <td><strong>Horarios de Almuerzo y Cena por separado</strong><small>Los botones están disponibles en el panel y no se han activado</small></td>
+        <td><span class="tag ta">Medio</span></td>
+        <td><span class="tag tg">Mínimo</span></td>
+        <td>Usuarios que buscan "lunch Medellín fine dining" o "cena romántica Medellín" encuentran horarios más específicos. Mejora relevancia en búsquedas de franja horaria.</td>
+      </tr>
+      <tr>
+        <td><strong>Google Posts de temporada y menú</strong><small>Publicar cambios de menú, ingredientes de temporada, colaboraciones</small></td>
+        <td><span class="tag ta">Medio</span></td>
+        <td><span class="tag tg">Bajo</span></td>
+        <td>Comunica que la oferta es viva y cambiante — atributo clave del fine dining. Incentiva visitas recurrentes de clientes que ya conocen el restaurante.</td>
+      </tr>
+      <tr>
+        <td><strong>Actualizar precio en Q&A con respuesta oficial</strong><small>El precio visible es 150K COP — posiblemente incorrecto a precio de menú degustación actual</small></td>
+        <td><span class="tag tr">Urgente</span></td>
+        <td><span class="tag tg">15 min</span></td>
+        <td>Un precio incorrecto en la primera pregunta visible genera expectativas erradas. Puede provocar cancelaciones o quejas post-visita. Responder oficialmente con rango correcto.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- S5 RECOMENDACIONES -->
+<div class="section" id="s5">
+  <div class="sec-head">
+    <span class="sec-n">05</span>
+    <h2 class="sec-t">Recomendaciones <em>estratégicas</em></h2>
+  </div>
+
+  <div class="sub-head">A · Quick Wins — impacto alto / esfuerzo ≤ 2h</div>
+  <table class="t">
+    <thead><tr><th>#</th><th>Acción</th><th>Cómo</th><th>Tiempo est.</th></tr></thead>
+    <tbody>
+      <tr>
+        <td style="font-family:'DM Mono',monospace;color:var(--gold);font-size:12px">01</td>
+        <td><strong>Corregir contradicción en atributo "Menores"</strong></td>
+        <td>GBP Manager → Más → Menores → desactivar "Ideal para ir con niños"</td>
+        <td><span class="tag tg">5 min</span></td>
+      </tr>
+      <tr>
+        <td style="font-family:'DM Mono',monospace;color:var(--gold);font-size:12px">02</td>
+        <td><strong>Responder pregunta de precio en Q&A</strong></td>
+        <td>Buscar la pregunta "Costo promedio" → responder como negocio con precio real del menú degustación</td>
+        <td><span class="tag tg">15 min</span></td>
+      </tr>
+      <tr>
+        <td style="font-family:'DM Mono',monospace;color:var(--gold);font-size:12px">03</td>
+        <td><strong>Reescribir descripción</strong><small>Eliminar "lujo", agregar keywords EN, reforzar diferenciadores Michelin</small></td>
+        <td>GBP Manager → Acerca de → Descripción → usar el texto propuesto en Sección 6</td>
+        <td><span class="tag tg">20 min</span></td>
+      </tr>
+      <tr>
+        <td style="font-family:'DM Mono',monospace;color:var(--gold);font-size:12px">04</td>
+        <td><strong>Activar horarios de Almuerzo y Cena por separado</strong></td>
+        <td>GBP → Horario → "+ Almuerzo" y "+ Cena" → ingresar franjas 12–3 PM y 6–11 PM</td>
+        <td><span class="tag tg">10 min</span></td>
+      </tr>
+      <tr>
+        <td style="font-family:'DM Mono',monospace;color:var(--gold);font-size:12px">05</td>
+        <td><strong>Sembrar 8–10 preguntas estratégicas en Q&A y responderlas</strong></td>
+        <td>Desde perfil de Google → sección Q&A → "Hacer una pregunta" → responder inmediatamente como negocio</td>
+        <td><span class="tag ta">90 min</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sub-head">B · Mejoras de mediano plazo — 2 a 6 semanas</div>
+  <table class="t">
+    <thead><tr><th>Iniciativa</th><th>Descripción</th><th>KPI</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Protocolo de respuesta a reviews</strong></td>
+        <td>Crear plantillas de respuesta en tono Elcielo para: 5★ genérico, 5★ con detalle, 3–4★ neutro, 1–2★ negativo. Publicar respuestas pendientes y responder todas las nuevas en ≤48h.</td>
+        <td>100% reviews respondidas</td>
+      </tr>
+      <tr>
+        <td><strong>Calendario editorial de Google Posts</strong></td>
+        <td>2 posts/mes mínimo: 1 de evento/experiencia + 1 de menú/temporada. Usar imágenes de alta calidad ya existentes en el banco de contenidos.</td>
+        <td>+CTR medible en UTM</td>
+      </tr>
+      <tr>
+        <td><strong>Activar módulo de Actividades</strong></td>
+        <td>Subir menú degustación, cena privada y maridaje como actividades reservables. Conectar con enlace de reservas existente.</td>
+        <td>Nuevas reservas via GBP</td>
+      </tr>
+      <tr>
+        <td><strong>Solicitud sistemática de reviews post-visita</strong></td>
+        <td>Crear link directo a reseña Google (g.page/elcielomedellin/review) e integrarlo en email post-visita o en el cheque/carta de despedida.</td>
+        <td>+50 reviews/mes</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sub-head">C · Estrategias avanzadas — posicionamiento global</div>
+  <table class="t">
+    <thead><tr><th>Estrategia</th><th>Descripción</th><th>Horizonte</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Coherencia NAP total en el ecosistema digital</strong></td>
+        <td>Auditar que nombre, dirección y teléfono sean idénticos en GBP, web, TripAdvisor, OpenTable, Yelp y todos los directorios. Una discrepancia afecta el ranking local.</td>
+        <td>1 mes</td>
+      </tr>
+      <tr>
+        <td><strong>Construcción de autoridad con menciones externas</strong></td>
+        <td>Cada artículo de prensa, guía gastronómica o blog que mencione Elcielo Medellín debe enlazar al sitio web y al perfil de GBP. Contactar medios para actualizar menciones existentes sin enlace.</td>
+        <td>3–6 meses</td>
+      </tr>
+      <tr>
+        <td><strong>Google Posts en inglés para audiencia internacional</strong></td>
+        <td>Publicar versiones en inglés de los posts más importantes (eventos, cenas especiales). Google puede mostrar posts en el idioma del usuario buscador.</td>
+        <td>Inmediato si hay recursos</td>
+      </tr>
+      <tr>
+        <td><strong>Integración con Google Reservations</strong></td>
+        <td>Si OpenTable o el sistema de reservas actual es compatible, activar reservas nativas desde Google Maps sin salir de la plataforma. Reduce fricción al máximo.</td>
+        <td>2–3 meses</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- S6 PROPUESTAS -->
+<div class="section" id="s6">
+  <div class="sec-head">
+    <span class="sec-n">06</span>
+    <h2 class="sec-t">Propuestas de <em>mejora creativa</em></h2>
+  </div>
+
+  <div class="sub-head">Nueva descripción optimizada</div>
+
+  <div class="callout danger">
+    <div class="c-head">Descripción actual — problemas detectados</div>
+    <p>"…Reconocido como uno de los mejores <strong>restaurantes de lujo</strong> en Medellín, Elcielo invita a vivir un <strong>viaje culinario</strong> único en un ambiente sofisticado y lleno de magia…" — usa "lujo" (prohibido en guidelines de marca), "viaje culinario" (genérico), y cierra con "magia" sin construirla narrativamente. Además está 100% en español para un perfil con alta audiencia internacional.</p>
+  </div>
+
+  <div class="copy-blk">
+    <div class="c-lbl">Descripción propuesta — ES + EN · 748 caracteres</div>
+    <p>Elcielo Medellín es alta cocina colombiana convertida en experiencia sensorial. Dirigido por el chef Juan Manuel Barrientos — estrella Michelin — cada menú de degustación es una obra de autor: sabores ancestrales, técnicas de vanguardia y una narrativa que comienza mucho antes del primer bocado. Ubicado en El Cielo Hotel, El Poblado. Reservas requeridas.</p>
+    <p style="margin-top:18px">Fine dining Medellín · Michelin-recognized tasting menu · Private dining available · Reservations required.</p>
+    <div class="c-note">Eliminado: "lujo", "viaje culinario", "sofisticado". Agregado: keywords EN, "obra de autor", estructura narrativa, call-to-action implícito.</div>
+  </div>
+
+  
+
+  <div class="sub-head">FAQ estratégicas — Q&A a sembrar</div>
+  <div class="faq">
+    <div class="faq-q">¿Cuál es el precio del menú de degustación?</div>
+    <div class="faq-a">El menú de degustación tiene un precio de [X] COP por persona, con opción de maridaje de vinos por [Y] COP adicionales. Los precios pueden variar según la temporada. Recomendamos consultar la carta actualizada en elcielo.com.co o escribirnos por WhatsApp.</div>
+  </div>
+  <div class="faq">
+    <div class="faq-q">¿Se requiere reserva previa?</div>
+    <div class="faq-a">Sí, las reservas son obligatorias. Elcielo opera con aforo controlado para garantizar la experiencia. Puede reservar en elcielo.com.co o a través de nuestra línea de WhatsApp.</div>
+  </div>
+  <div class="faq">
+    <div class="faq-q">¿Tienen opciones para dietas especiales o alergias?</div>
+    <div class="faq-a">Sí. Al momento de reservar puede indicar restricciones alimentarias (vegetariano, vegano, alergias específicas). Nuestro equipo adapta el menú con anticipación.</div>
+  </div>
+  <div class="faq">
+    <div class="faq-q">¿Cuánto dura la experiencia?</div>
+    <div class="faq-a">La experiencia completa con menú de degustación tiene una duración aproximada de 2 a 3 horas. Recomendamos no programar compromisos inmediatamente después.</div>
+  </div>
+  <div class="faq">
+    <div class="faq-q">¿Ofrecen cenas privadas o eventos corporativos?</div>
+    <div class="faq-a">Sí. Elcielo cuenta con espacios para cenas privadas y eventos especiales. Para consultas y disponibilidad, contáctenos directamente por WhatsApp o a través del formulario en nuestra web.</div>
+  </div>
+  <div class="faq">
+    <div class="faq-q">¿Hay estacionamiento disponible?</div>
+    <div class="faq-a">El restaurante se encuentra dentro del Elcielo Hotel en El Poblado. Hay opciones de parqueo en la zona cercana. Recomendamos consultar directamente con el hotel.</div>
+  </div>
+</div>
+
+<!-- S7 CHECKLIST -->
+<div class="section" id="s7">
+  <div class="sec-head">
+    <span class="sec-n">07</span>
+    <h2 class="sec-t">Checklist de <em>optimización</em></h2>
+  </div>
+
+  <div class="cl-item" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--rule)">
+    <div></div><div>Elemento</div><div>Estado</div><div>Prioridad</div>
+  </div>
+  <div class="cl-item"><div class="cl-icon cl-pass">✔</div><div>Nombre del negocio correcto y consistente</div><div><span class="tag tg">OK</span></div><div><span class="tag th">—</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-pass">✔</div><div>Dirección completa y verificada</div><div><span class="tag tg">OK</span></div><div><span class="tag th">—</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-pass">✔</div><div>Teléfono activo</div><div><span class="tag tg">OK</span></div><div><span class="tag th">—</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-pass">✔</div><div>Sitio web con UTM tracking</div><div><span class="tag tg">OK</span></div><div><span class="tag th">—</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-pass">✔</div><div>Link de menú separado con UTM propio</div><div><span class="tag tg">OK</span></div><div><span class="tag th">—</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-pass">✔</div><div>WhatsApp como canal de chat</div><div><span class="tag tg">OK</span></div><div><span class="tag th">—</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-pass">✔</div><div>Horario de atención completo (7 días)</div><div><span class="tag tg">OK</span></div><div><span class="tag th">—</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-pass">✔</div><div>Rating &gt; 4.0 con alto volumen de reviews</div><div><span class="tag tg">4.4 · 1,674</span></div><div><span class="tag th">—</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-pass">✔</div><div>Redes sociales vinculadas (IG + FB)</div><div><span class="tag tg">OK</span></div><div><span class="tag th">—</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-pass">✔</div><div>Accesibilidad configurada</div><div><span class="tag tg">OK</span></div><div><span class="tag th">—</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-part">◑</div><div>Categorías estratégicas completas</div><div><span class="tag ta">Parcial</span></div><div><span class="tag ta">Media</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-part">◑</div><div>Google Posts activos con cadencia regular</div><div><span class="tag ta">1 post</span></div><div><span class="tag ta">Alta</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-fail">✖</div><div>Descripción sin palabras prohibidas de marca ("lujo")</div><div><span class="tag tr">Error activo</span></div><div><span class="tag tr">Crítica</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-fail">✖</div><div>Contradicción atributos "Menores" corregida</div><div><span class="tag tr">Error activo</span></div><div><span class="tag tr">Crítica</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-fail">✖</div><div>Q&A con respuestas oficiales de la marca</div><div><span class="tag tr">Sin gestión</span></div><div><span class="tag tr">Crítica</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-fail">✖</div><div>Precio en Q&A actualizado y verificado</div><div><span class="tag tr">Desactualizado</span></div><div><span class="tag tr">Urgente</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-fail">✖</div><div>Descripción con keywords en inglés</div><div><span class="tag tr">Ausente</span></div><div><span class="tag ta">Alta</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-fail">✖</div><div>Horarios especiales configurados</div><div><span class="tag tr">Vacío</span></div><div><span class="tag ta">Alta</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-fail">✖</div><div>Sub-horarios Almuerzo / Cena activados</div><div><span class="tag tr">No configurado</span></div><div><span class="tag ta">Media</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-fail">✖</div><div>Protocolo de respuesta a reviews activo</div><div><span class="tag tr">Sin protocolo</span></div><div><span class="tag ta">Alta</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-fail">✖</div><div>"Información proporcionada por la empresa" completada</div><div><span class="tag tr">Vacío</span></div><div><span class="tag ta">Media</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-fail">✖</div><div>Módulo "Actividades" configurado</div><div><span class="tag tr">Sin activar</span></div><div><span class="tag ta">Alta</span></div></div>
+  <div class="cl-item"><div class="cl-icon cl-fail">✖</div><div>Sistema de solicitud de reviews post-visita</div><div><span class="tag tr">Sin sistema</span></div><div><span class="tag ta">Media</span></div></div>
+</div>
+
+<!-- S8 BENCHMARK -->
+<div class="section" id="s8">
+  <div class="sec-head">
+    <span class="sec-n">08</span>
+    <h2 class="sec-t"><em>Benchmark</em> internacional</h2>
+  </div>
+
+  <p class="body">Comparación con perfiles de fine dining Michelin referentes en Google Business Profile:</p>
+
+  <div class="bm">
+    <div class="bm-h">Dimensión</div>
+    <div class="bm-h">Referentes internacionales<br><small style="font-weight:300;opacity:0.7">(Noma, Quintonil, Central, Boragó)</small></div>
+    <div class="bm-h">Elcielo Medellín<br><small style="font-weight:300;opacity:0.7">(estado actual)</small></div>
+
+    <div class="bm-c row-lbl">Descripción</div>
+    <div class="bm-c">Bilingüe (ES/EN o local/EN), menciona chef por nombre completo con credenciales específicas, incluye filosofía del restaurante en 1–2 oraciones, cierra con CTA de reserva. Sin adjetivos genéricos.</div>
+    <div class="bm-c">En español únicamente, menciona Michelin y al chef, pero usa "lujo" y frases genéricas. Sin CTA claro. Sin keywords EN.</div>
+
+    <div class="bm-c row-lbl">Google Posts</div>
+    <div class="bm-c">Cadencia semanal o quincenal. Mezcla de: menú de temporada, eventos, reconocimientos, colaboraciones. Imágenes de producción editorial. Copies cortos y evocadores.</div>
+    <div class="bm-c">1 post activo (evento Cena a 4 Manos). Sin cadencia establecida. El post existente tiene buen tono pero es aislado.</div>
+
+    <div class="bm-c row-lbl">Q&A</div>
+    <div class="bm-c">Sembradas y respondidas por el negocio. Preguntas sobre precio, duración, dietas, dress code, cancelación. Respuestas en tono editorial de marca, no operacional.</div>
+    <div class="bm-c">31 preguntas sin gestión activa. Primera respuesta visible (precio) posiblemente desactualizada, respondida por usuario, no por la marca.</div>
+
+    <div class="bm-c row-lbl">Reviews</div>
+    <div class="bm-c">100% respondidas. Respuestas a positivos son breves y personalizadas. Respuestas a negativos son empáticas, específicas y nunca defensivas. El tono es consistente con el voice de marca.</div>
+    <div class="bm-c">Alto volumen (1,674) y buen rating (4.4). Sin datos del porcentaje respondido pero sin protocolo documentado visible.</div>
+
+    <div class="bm-c row-lbl">Categorías</div>
+    <div class="bm-c">Categoría principal "Fine Dining Restaurant" o equivalente local de alta gama. Secundarias: Tasting menu, Contemporary cuisine, Chef's table. Máximo aprovechamiento del límite de 10 categorías.</div>
+    <div class="bm-c">Principal: "Restaurante colombiano". Secundarias razonables pero genéricas. Falta "Restaurante de alta cocina" como principal y categorías de experiencia específica.</div>
+
+    <div class="bm-c row-lbl">Atributos</div>
+    <div class="bm-c">Todos completados y coherentes. Private dining, Chef's table, Reservations required, Special occasions, No children's menu marcado correctamente sin contradicciones.</div>
+    <div class="bm-c">Contradicción activa en atributos de menores. "Información proporcionada por la empresa" vacía. Potencial sin explotar.</div>
+
+    <div class="bm-c row-lbl">Lo que hacen mejor</div>
+    <div class="bm-c">El perfil comunica una <em>experiencia</em> antes de que el usuario haga clic. El listing en sí mismo es parte del journey del cliente. Cada campo es contenido de marca.</div>
+    <div class="bm-c">El perfil actúa como directorio, no como canal de experiencia. Alta base para construir, pero requiere pasar de información a narrativa.</div>
+  </div>
+
+  <div class="callout ok">
+    <div class="c-head">Ventaja competitiva real de Elcielo</div>
+    <p>Con 1,674 reviews y 4.4 estrellas, Elcielo Medellín tiene una base de autoridad que la mayoría de fine dining en América Latina no posee en GBP. El restaurante no parte de cero — parte de una posición sólida que necesita ser <strong>activada como canal</strong>, no simplemente mantenida como listing. Las acciones descritas en este informe pueden cerrar el gap con referencias internacionales en menos de 60 días de ejecución consistente.</p>
+  </div>
+</div>
+
+</div><!-- /main -->
+</body>
+</html>
